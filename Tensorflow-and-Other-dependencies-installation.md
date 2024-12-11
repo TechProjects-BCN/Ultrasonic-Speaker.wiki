@@ -34,4 +34,10 @@ and
 
 ![image](https://github.com/user-attachments/assets/fbb8d3ee-9a9a-4e25-8d10-de85aea2b840)
 
-Now, we are done installing. Let's open the folder using the File > Open Folder... using the top left menu. When opening it may ask if you trust the folder, just say yes. Once we're inside, open the "main.ipynb" file using the menu on the left and 
+Now, we are done installing. Let's open the folder using the File > Open Folder... using the top left menu. When opening it may ask if you trust the folder, just say yes. Once we're inside, open the "main.ipynb" file using the menu on the left and select the python version on the top right:
+
+![image](https://github.com/user-attachments/assets/aadd87dd-b002-424d-b348-4d97ecdd7fc4)
+
+Your version should be somethink like "Python 3.12.8".
+Now we're done! To run a "cell" (a block of code) you can either use CNTRL + ENTER (just runs cell) or SHIFT + ENTER (runs cell and moves to next cell).
+ 
