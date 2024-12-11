@@ -68,3 +68,34 @@ module_handle = "https://kaggle.com/models/google/mobilenet-v2/frameworks/Tensor
 #module_handle = "G:\\Other computers\\Main\\3.Programming\\8. Artificial Intelligence\\4. Object Detection\\Tensorflow\\model"
 detector = hub.load(module_handle).signatures['default']
 ```
+This just loads an image into tensorflow, to use in the AI model.
+```
+def load_img(path):
+  img = tf.io.read_file(path)
+  img = tf.image.decode_jpeg(img, channels=3)
+  return img
+```
+
+
+Now the most important part, as this runs the model with the image you provided:
+```
+def run_detector(detector, path):
+  img = load_img(path) # Loads the image into Tensorflow
+
+  converted_img  = tf.image.convert_image_dtype(img, tf.float32)[tf.newaxis, ...] # Converts the numbers in the image into Float32 (a number like 0.2)
+  start_time = time.time() # This is to measure how long it takes to run the model.
+  result = detector(converted_img) # Runs the model with the image you provided.
+  end_time = time.time() # Ending time
+
+  result = {key:value.numpy() for key,value in result.items()} # Here it extracts the results from the model!
+  
+  # Now we just have a bunch of postprocessing and drawing the boxes.
+  print("Found %d objects." % len(result["detection_scores"]))
+  print("Inference time: ", end_time-start_time)
+  #print(result["detection_boxes"])
+  image_with_boxes = draw_boxes(
+      img.numpy(), result["detection_boxes"],
+      result["detection_class_entities"], result["detection_scores"])
+
+  display_image(image_with_boxes)
+```
